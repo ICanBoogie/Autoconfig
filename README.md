@@ -40,6 +40,14 @@ validated against [src/schema.json](src/schema.json).
 
 
 
+## Config paths
+
+`Autoconfig::$config_paths` maps each config path to its weight. `Autoconfig::$sorted_config_paths`
+lists the paths in the order they must be processed: by weight, the lightest first, so that the heaviest
+ones override the others.
+
+
+
 ## Autoboot
 
 `autoboot` lets a package set itself up when `Application::boot()` runs, without the application having to

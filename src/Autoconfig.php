@@ -4,7 +4,11 @@ namespace ICanBoogie\Autoconfig;
 
 use ICanBoogie\Config\Builder;
 
+use function array_keys;
 use function array_merge;
+use function asort;
+
+use const SORT_NUMERIC;
 
 final class Autoconfig
 {
@@ -24,6 +28,14 @@ final class Autoconfig
     public const string DEFAULT_APP_DIRECTORY = 'app';
 
     private static ?self $instance = null;
+
+    /**
+     * The config paths in the order they must be processed: by weight, the lightest first, so that the heaviest
+     * ones override the others. Paths of equal weight keep their order.
+     *
+     * @var string[]
+     */
+    public readonly array $sorted_config_paths;
 
     public static function get(): self
     {
@@ -54,6 +66,10 @@ final class Autoconfig
         public readonly array $filters,
         public readonly array $boot_callables = [],
     ) {
+        $paths = $config_paths;
+        asort($paths, SORT_NUMERIC);
+
+        $this->sorted_config_paths = array_keys($paths);
     }
 
     /**
