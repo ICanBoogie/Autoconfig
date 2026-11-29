@@ -15,7 +15,7 @@ final class Autoconfig
     public const string ARG_BASE_PATH = 'base_path';
     public const string ARG_APP_PATH = 'app_path';
     public const string ARG_APP_PATHS = 'app_paths';
-    public const string ARG_CONFIG_PATHS = 'config_paths';
+    public const string ARG_CONFIG_PATH_WEIGHTS = 'config_path_weights';
     public const string ARG_CONFIG_BUILDERS = 'config_builders';
     public const string ARG_LOCALE_PATHS = 'locale_paths';
     public const string ARG_FILTERS = 'filters';
@@ -35,7 +35,7 @@ final class Autoconfig
      *
      * @var string[]
      */
-    public readonly array $sorted_config_paths;
+    public readonly array $config_paths;
 
     public static function get(): self
     {
@@ -45,8 +45,8 @@ final class Autoconfig
     /**
      * @param array<string> $app_paths
      *     Where _value_ is a directory to scan for the app.
-     * @param array<string, int> $config_paths
-     *     Where _key_ is a path and _value_ a weight.
+     * @param array<string, int> $config_path_weights
+     *     Where _key_ is a config path and _value_ its weight.
      * @param array<class-string, class-string<Builder<object>>> $config_builders
      *     Where _key_ is a config class and _value_ a config builder class.
      * @param array<string> $locale_paths
@@ -60,16 +60,16 @@ final class Autoconfig
         public readonly string $base_path,
         public readonly string $app_path,
         public readonly array $app_paths,
-        public readonly array $config_paths,
+        public readonly array $config_path_weights,
         public readonly array $config_builders,
         public readonly array $locale_paths,
         public readonly array $filters,
         public readonly array $boot_callables = [],
     ) {
-        $paths = $config_paths;
-        asort($paths, SORT_NUMERIC);
+        $weights = $config_path_weights;
+        asort($weights, SORT_NUMERIC);
 
-        $this->sorted_config_paths = array_keys($paths);
+        $this->config_paths = array_keys($weights);
     }
 
     /**
@@ -77,7 +77,7 @@ final class Autoconfig
      *     base_path?: string,
      *     app_path?: string,
      *     app_paths?: array<string>,
-     *     config_paths?: array<string, int>,
+     *     config_path_weights?: array<string, int>,
      *     config_builders?: array<class-string, class-string<Builder<object>>>,
      *     locale_paths?: array<string>,
      *     filters?: array<callable-string>,
@@ -90,7 +90,7 @@ final class Autoconfig
             'base_path' => $this->base_path,
             'app_path' => $this->app_path,
             'app_paths' => $this->app_paths,
-            'config_paths' => $this->config_paths,
+            'config_path_weights' => $this->config_path_weights,
             'config_builders' => $this->config_builders,
             'locale_paths' => $this->locale_paths,
             'filters' => $this->filters,

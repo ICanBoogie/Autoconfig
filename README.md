@@ -42,9 +42,10 @@ validated against [src/schema.json](src/schema.json).
 
 ## Config paths
 
-`Autoconfig::$config_paths` maps each config path to its weight. `Autoconfig::$sorted_config_paths`
-lists the paths in the order they must be processed: by weight, the lightest first, so that the heaviest
-ones override the others.
+`Autoconfig::$config_paths` lists the config paths in the order they must be processed: by weight,
+the lightest first, so that the heaviest ones override the others. The weights are those of
+`Autoconfig::$config_path_weights`, which maps each path to its weight. To change the paths, use
+`with()` with `Autoconfig::ARG_CONFIG_PATH_WEIGHTS`.
 
 
 

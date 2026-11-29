@@ -62,7 +62,7 @@ final class AutoconfigResolverTest extends TestCase
             app_paths: [
 
             ],
-            config_paths: [
+            config_path_weights: [
 
                 "$package_root/vendor/icanboogie/icanboogie/config" => Autoconfig::CONFIG_WEIGHT_FRAMEWORK,
                 "$package_root/vendor/icanboogie/bind-event/config" => Autoconfig::CONFIG_WEIGHT_FRAMEWORK,

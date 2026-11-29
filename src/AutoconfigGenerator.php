@@ -271,7 +271,7 @@ EOT;
     private const SCHEMA_MAPPING = [
 
         SchemaOptions::APP_PATHS => Autoconfig::ARG_APP_PATHS,
-        SchemaOptions::CONFIG_PATH => Autoconfig::ARG_CONFIG_PATHS,
+        SchemaOptions::CONFIG_PATH => Autoconfig::ARG_CONFIG_PATH_WEIGHTS,
         SchemaOptions::CONFIG_CONSTRUCTOR => Autoconfig::ARG_CONFIG_BUILDERS,
         SchemaOptions::LOCALE_PATH => Autoconfig::ARG_LOCALE_PATHS,
         SchemaOptions::AUTOCONFIG_FILTERS => Autoconfig::ARG_FILTERS,
@@ -284,7 +284,7 @@ EOT;
      *
      * @return array{
      *     app_paths: array<string>,
-     *     config_paths: list<array{ string, int }>,
+     *     config_path_weights: list<array{ string, int }>,
      *     config_builders: array<class-string, class-string<Builder<object>>>,
      *     locale_paths: array<string>,
      *     filters: array<callable-string>,
@@ -297,7 +297,7 @@ EOT;
 
             Autoconfig::ARG_APP_PATHS => [],
             Autoconfig::ARG_CONFIG_BUILDERS => [],
-            Autoconfig::ARG_CONFIG_PATHS => [],
+            Autoconfig::ARG_CONFIG_PATH_WEIGHTS => [],
             Autoconfig::ARG_LOCALE_PATHS => [],
             Autoconfig::ARG_FILTERS => [],
             Autoconfig::ARG_BOOT_CALLABLES => [],
@@ -332,7 +332,7 @@ EOT;
                         foreach ((array)$value as $v) {
                             assert(is_string($v));
 
-                            $config[Autoconfig::ARG_CONFIG_PATHS][] = [
+                            $config[Autoconfig::ARG_CONFIG_PATH_WEIGHTS][] = [
 
                                 $this->find_shortest_path_code("$path/$v"),
                                 $this->weights[$path]
@@ -367,7 +367,7 @@ EOT;
      *
      * @param array{
      *     app_paths: array<string>,
-     *     config_paths: list<array{ string, int }>,
+     *     config_path_weights: list<array{ string, int }>,
      *     config_builders: array<class-string, class-string<Builder<object>>>,
      *     locale_paths: array<string>,
      *     filters: array<callable-string>,
@@ -379,7 +379,7 @@ EOT;
         $generator = __CLASS__;
 
         $rendered_app_paths = $this->render_app_paths_array($config);
-        $rendered_config_path = $this->render_config_path($config);
+        $rendered_config_path_weights = $this->render_config_path_weights($config);
         $rendered_config_builders = $this->render_config_builders_array($config);
         $rendered_locale_paths = $this->render_locale_paths_array($config);
         $rendered_filters = $this->render_filters($config);
@@ -412,7 +412,7 @@ EOT;
             base_path: \$cwd . DIRECTORY_SEPARATOR,
             app_path: \$cwd . DIRECTORY_SEPARATOR . Autoconfig::DEFAULT_APP_DIRECTORY . DIRECTORY_SEPARATOR,
             app_paths: $rendered_app_paths,
-            config_paths: $rendered_config_path,
+            config_path_weights: $rendered_config_path_weights,
             config_builders: $rendered_config_builders,
             locale_paths: $rendered_locale_paths,
             filters: $rendered_filters,
@@ -464,12 +464,12 @@ EOT;
     }
 
     /**
-     * @param array{ config_paths: list<array{ string, int }> } $config
+     * @param array{ config_path_weights: list<array{ string, int }> } $config
      */
-    private function render_config_path(array $config): string
+    private function render_config_path_weights(array $config): string
     {
         return $this->render_array(
-            $config[Autoconfig::ARG_CONFIG_PATHS],
+            $config[Autoconfig::ARG_CONFIG_PATH_WEIGHTS],
             function ($item): string {
                 [ $path_code, $weight ] = $item;
 

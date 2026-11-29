@@ -45,19 +45,19 @@ final class AutoconfigResolver
         }
 
         $additional_app_paths = self::resolve_app_paths($autoconfig->app_path);
-        $config_paths = $autoconfig->config_paths;
+        $config_path_weights = $autoconfig->config_path_weights;
 
         foreach ($additional_app_paths as $path) {
             $path = $path . 'config';
 
             if (file_exists($path)) {
-                $config_paths[$path] = Autoconfig::CONFIG_WEIGHT_APP;
+                $config_path_weights[$path] = Autoconfig::CONFIG_WEIGHT_APP;
             }
         }
 
         $autoconfig = $autoconfig->with([
             Autoconfig::ARG_APP_PATHS => array_merge($autoconfig->app_paths, $additional_app_paths),
-            Autoconfig::ARG_CONFIG_PATHS => $config_paths,
+            Autoconfig::ARG_CONFIG_PATH_WEIGHTS => $config_path_weights,
         ]);
 
         foreach ($autoconfig->filters as $filter) {
